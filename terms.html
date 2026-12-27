@@ -21,7 +21,7 @@ a{color:#2e7cf6}ul{padding-left:22px}li{margin:5px 0}.muted{color:#71879a;font-s
 <li><strong>Snooze/reopen:</strong> a ticket is set to Pending and reopened to Open around a date and time you choose, with an optional internal note. Custom-status accounts should check that Pending/Open fit their workflow.</li>
 <li><strong>Scheduled replies:</strong> a reply you write is sent at a date and time you choose.</li>
 </ol>
-<p>Schedules are checked by a background process roughly every 5 minutes, so a schedule fires <strong>within about 5 minutes</strong> of its chosen time, not at the exact second. If a run is missed (for example during platform downtime), it fires once when service resumes rather than sending a burst of duplicates.</p>
+<p>Schedules are checked by a background process roughly every 5 minutes, so a schedule fires <strong>within about 5 minutes</strong> of its chosen time, not at the exact second. If a run is missed (for example during platform downtime), it fires once when service resumes rather than sending a burst of duplicates; it is designed to fire once per slot. If many schedules are due in the same minute, they are processed in consecutive checks and may take longer than 5 minutes.</p>
 
 <h2>Your responsibilities</h2>
 <ul>
@@ -51,4 +51,12 @@ a{color:#2e7cf6}ul{padding-left:22px}li{margin:5px 0}.muted{color:#71879a;font-s
 <p>We may update the app and these terms; material changes will be published at this URL with a new “last updated” date. You may stop using the app at any time by uninstalling it from your Freshdesk account; schedules stop firing on uninstall. App storage is deleted by Freshworks on uninstall; tickets and replies already created remain in Freshdesk. See the <a href="privacy.html">Privacy Policy</a> for how stored data is handled.</p>
 </main>
 <footer>Published by Prashik Bombarde, India · Support: <a href="mailto:assistant-prashik@muse.ai">assistant-prashik@muse.ai</a></footer>
+<h2>Notes on timing, plans, and data</h2><ul>
+<li>Requires Freshdesk Growth or above with API access; the Free plan is not supported.</li>
+<li>Schedules are checked about every 5 minutes. If many schedules are due in the same minute, they are processed in consecutive checks and may take longer than 5 minutes. Missed runs are designed to fire once per slot.</li>
+<li>The <strong>Test API key</strong> button makes a harmless ticket-list read (one ticket) to verify the key; no ticket content is stored from that check.</li>
+<li>Scheduled replies are plain text; any HTML entered is escaped and shown as text.</li>
+<li>Snooze and scheduled-reply times use the agent's browser local time. The timezone picker applies to recurring schedules.</li>
+<li>Skip-weekends applies to daily and monthly-by-date rules.</li>
+<li>Support response within 2 business days.</li></ul>
 </div></body></html>
