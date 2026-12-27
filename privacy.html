@@ -29,21 +29,22 @@ a{color:#2e7cf6}ul{padding-left:22px}li{margin:5px 0}.muted{color:#71879a;font-s
 <p>All of the above is stored <strong>only in Freshworks app storage (key-value storage)</strong>, scoped to your Freshdesk account and this app installation, in your Freshdesk region. The app does not run its own external database or server, and schedule data is not sent to the publisher's systems or to any third-party servers.</p>
 
 <h2>Your Freshdesk API key</h2>
-<p>During installation you provide a Freshdesk admin API key. It is stored by Freshworks as a secure installation parameter (iparam) and is used only server-side, by the app, to call your own Freshdesk account's API: creating recurring tickets, setting snoozed tickets to Pending and reopening them, adding the optional internal note, and sending scheduled replies. Scheduled replies therefore send as the agent whose API key was provided; we recommend a dedicated agent account. The key is never shown in the app interface, never sent to the publisher, and is not used for any other purpose.</p>
+<p>During installation you provide a Freshdesk admin API key. It is stored by Freshworks as a secure installation parameter (iparam) and is used only server-side, by the app, to call your own Freshdesk account's API: creating recurring tickets, setting snoozed tickets to Pending and reopening them, adding the optional internal note, sending scheduled replies, and the one-ticket list read behind the <strong>Test API key</strong> button (no ticket content is stored from that check). Scheduled replies therefore send as the agent whose API key was provided; we recommend a dedicated agent account. The key is never shown in the app interface, never sent to the publisher, and is not used for any other purpose.</p>
 
 <h2>Logs</h2>
-<p>App logs are sanitized: they record operational counts and error status, not API keys, reply text, notes, or ticket content.</p>
+<p>App logs are sanitized: they record operational counts and redacted, length-capped error messages, not API keys. A Freshdesk error message could echo a short fragment of submitted content; reply and note text are not logged by the app itself.</p>
 
 <h2>What the app does not do</h2>
 <ul>
 <li>We do not sell, rent, or share your data with third parties.</li>
 <li>The app contains <strong>no AI or generative AI features</strong>, and your schedule, ticket, or reply content is not used for advertising or for training AI models.</li>
 <li>The app contains no third-party analytics or tracking scripts.</li>
-<li>The app does not read tickets other than through the API actions needed to execute the schedules you created.</li>
+<li>Apart from the <strong>Test API key</strong> one-ticket list read (which stores no ticket content), the app does not read tickets other than through the API actions needed to execute the schedules you created.</li>
+<li>Every agent who can open the app can view, edit, pause and delete all schedules, including scheduled reply/note text. Only give app access to trusted agents.</li>
 </ul>
 
 <h2>Retention and deletion</h2>
-<p>Schedule and run-history data remains in Freshworks app storage for your installation while the app is installed. You can delete individual schedules at any time in the app's schedule manager; deleting a schedule removes its definition and run history. Run-history records are kept per schedule (most recent runs) for audit purposes.</p>
+<p>Schedule and run-history data remains in Freshworks app storage for your installation while the app is installed. You can delete individual schedules at any time in the app's schedule manager; deleting a schedule removes its definition, run history, and run-claim records. Run-history records are kept per schedule (most recent 50 runs) for audit purposes, and run-claim records older than 30 days are cleaned up automatically.</p>
 <p>App storage is deleted by Freshworks on uninstall; tickets and replies already created remain in Freshdesk. The publisher does not receive a copy of your stored schedule data and cannot export it on your behalf.</p>
 
 <h2>Support and contact</h2>
@@ -51,8 +52,7 @@ a{color:#2e7cf6}ul{padding-left:22px}li{margin:5px 0}.muted{color:#71879a;font-s
 
 <h2>Changes</h2>
 <p>If this policy changes materially, the updated version will be published at this URL with a new “last updated” date.</p>
-</main>
-<footer>Published by Prashik Bombarde, India · Support: <a href="mailto:assistant-prashik@muse.ai">assistant-prashik@muse.ai</a></footer>
+
 <h2>Notes on timing, plans, and data</h2><ul>
 <li>Requires Freshdesk Growth or above with API access; the Free plan is not supported.</li>
 <li>Schedules are checked about every 5 minutes. If many schedules are due in the same minute, they are processed in consecutive checks and may take longer than 5 minutes. Missed runs are designed to fire once per slot.</li>
@@ -61,4 +61,6 @@ a{color:#2e7cf6}ul{padding-left:22px}li{margin:5px 0}.muted{color:#71879a;font-s
 <li>Snooze and scheduled-reply times use the agent's browser local time. The timezone picker applies to recurring schedules.</li>
 <li>Skip-weekends applies to daily and monthly-by-date rules.</li>
 <li>Support response within 2 business days.</li></ul>
+</main>
+<footer>Published by Prashik Bombarde, India · Support: <a href="mailto:assistant-prashik@muse.ai">assistant-prashik@muse.ai</a></footer>
 </div></body></html>

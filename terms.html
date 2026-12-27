@@ -17,7 +17,7 @@ a{color:#2e7cf6}ul{padding-left:22px}li{margin:5px 0}.muted{color:#71879a;font-s
 <h2>The service</h2>
 <p>The app adds three scheduling features to Freshdesk:</p>
 <ol>
-<li><strong>Recurring tickets</strong> created on daily, weekly, monthly, monthly-weekday, or last-business-day rules, in a timezone you choose, with an optional skip-weekends setting.</li>
+<li><strong>Recurring tickets</strong> created on daily, weekly, monthly, monthly-weekday, or last-business-day rules, in a timezone you choose, with an optional skip-weekends setting (daily and monthly-by-date rules).</li>
 <li><strong>Snooze/reopen:</strong> a ticket is set to Pending and reopened to Open around a date and time you choose, with an optional internal note. Custom-status accounts should check that Pending/Open fit their workflow.</li>
 <li><strong>Scheduled replies:</strong> a reply you write is sent at a date and time you choose.</li>
 </ol>
@@ -27,6 +27,7 @@ a{color:#2e7cf6}ul{padding-left:22px}li{margin:5px 0}.muted{color:#71879a;font-s
 <ul>
 <li>You provide a Freshdesk admin API key at install. You are responsible for keeping that key valid; if it is revoked or the agent is deactivated, schedules will fail until a working key is saved in the app settings. Scheduled replies send as that agent; a dedicated agent account is recommended.</li>
 <li>You are responsible for the content of recurring ticket templates, snooze notes, and scheduled replies, and for ensuring recipients have consented to be contacted where applicable law requires it.</li>
+<li>Every agent who can open the app can view, edit, pause and delete all schedules, and scheduled actions run as the API-key agent. Only give app access to trusted agents; a dedicated agent account for the key is recommended.</li>
 <li>Review your schedules periodically. The app shows next run times, status, last result, and run history to help you do this.</li>
 </ul>
 
@@ -49,8 +50,7 @@ a{color:#2e7cf6}ul{padding-left:22px}li{margin:5px 0}.muted{color:#71879a;font-s
 
 <h2>Changes and termination</h2>
 <p>We may update the app and these terms; material changes will be published at this URL with a new “last updated” date. You may stop using the app at any time by uninstalling it from your Freshdesk account; schedules stop firing on uninstall. App storage is deleted by Freshworks on uninstall; tickets and replies already created remain in Freshdesk. See the <a href="privacy.html">Privacy Policy</a> for how stored data is handled.</p>
-</main>
-<footer>Published by Prashik Bombarde, India · Support: <a href="mailto:assistant-prashik@muse.ai">assistant-prashik@muse.ai</a></footer>
+
 <h2>Notes on timing, plans, and data</h2><ul>
 <li>Requires Freshdesk Growth or above with API access; the Free plan is not supported.</li>
 <li>Schedules are checked about every 5 minutes. If many schedules are due in the same minute, they are processed in consecutive checks and may take longer than 5 minutes. Missed runs are designed to fire once per slot.</li>
@@ -59,4 +59,6 @@ a{color:#2e7cf6}ul{padding-left:22px}li{margin:5px 0}.muted{color:#71879a;font-s
 <li>Snooze and scheduled-reply times use the agent's browser local time. The timezone picker applies to recurring schedules.</li>
 <li>Skip-weekends applies to daily and monthly-by-date rules.</li>
 <li>Support response within 2 business days.</li></ul>
+</main>
+<footer>Published by Prashik Bombarde, India · Support: <a href="mailto:assistant-prashik@muse.ai">assistant-prashik@muse.ai</a></footer>
 </div></body></html>
